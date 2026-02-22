@@ -1,35 +1,37 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maghreb Adhan Times</title>
-
+  
   <!-- Google Fonts – Roboto & Noto Sans Arabic -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Noto+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
-
+  
   <!-- Material Icons -->
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-
+  
   <!-- Prayer-inspired color palette: Greens and Teals for serenity, paradise, and Islamic themes -->
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
 
+<body>
+  
   <header>
     <h1><span class="material-icons">mosque</span> Maghreb Adhan Times</h1>
   </header>
-
+  
   <main>
-
+    
     <div class="controls">
       <div class="input-group">
         <span class="material-icons">event</span>
         <input type="date" id="date" value="">
       </div>
-
+      
       <div class="input-group">
         <span class="material-icons">location_on</span>
         <select id="location">
@@ -41,10 +43,10 @@
           <option value="30.4278,-9.5981">أكادير (Agadir)</option>
         </select>
       </div>
-
+      
       <button id="updateBtn"><span class="material-icons">refresh</span> تحديث</button>
     </div>
-
+    
     <table id="prayerTable" dir="rtl">
       <thead>
         <tr>
@@ -54,59 +56,83 @@
         </tr>
       </thead>
       <tbody>
-        <tr data-prayer="fajr"><td class="prayer-name">الفجر</td><td>—</td><td class="time-left">—</td></tr>
-        <tr data-prayer="sunrise"><td class="prayer-name">الشروق</td><td>—</td><td class="time-left">—</td></tr>
-        <tr data-prayer="dhuhr"><td class="prayer-name">الظهر</td><td>—</td><td class="time-left">—</td></tr>
-        <tr data-prayer="asr"><td class="prayer-name">العصر</td><td>—</td><td class="time-left">—</td></tr>
-        <tr data-prayer="maghrib"><td class="prayer-name">المغرب</td><td>—</td><td class="time-left">—</td></tr>
-        <tr data-prayer="isha"><td class="prayer-name">العشاء</td><td>—</td><td class="time-left">—</td></tr>
+        <tr data-prayer="fajr">
+          <td class="prayer-name">الفجر</td>
+          <td>—</td>
+          <td class="time-left">—</td>
+        </tr>
+        <tr data-prayer="sunrise">
+          <td class="prayer-name">الشروق</td>
+          <td>—</td>
+          <td class="time-left">—</td>
+        </tr>
+        <tr data-prayer="dhuhr">
+          <td class="prayer-name">الظهر</td>
+          <td>—</td>
+          <td class="time-left">—</td>
+        </tr>
+        <tr data-prayer="asr">
+          <td class="prayer-name">العصر</td>
+          <td>—</td>
+          <td class="time-left">—</td>
+        </tr>
+        <tr data-prayer="maghrib">
+          <td class="prayer-name">المغرب</td>
+          <td>—</td>
+          <td class="time-left">—</td>
+        </tr>
+        <tr data-prayer="isha">
+          <td class="prayer-name">العشاء</td>
+          <td>—</td>
+          <td class="time-left">—</td>
+        </tr>
       </tbody>
     </table>
-
+    
   </main>
-
+  
   <footer>
     Developed by <strong>Amine</strong> •
     <a href="https://github.com/amine-amazou/maghreb-adhan-times" target="_blank" rel="noopener">
       GitHub Repository
     </a>
   </footer>
-
+  
   <!-- adhan-js from jsDelivr CDN -->
   <script src="https://cdn.jsdelivr.net/npm/adhan@4"></script>
-
+  
   <script>
     const { Coordinates, PrayerTimes, CalculationMethod } = adhan;
-
+    
     // Moroccan cities hardcoded for simplicity (lat,lng)
     const defaultLocation = [33.5731, -7.5898]; // Casablanca
-
+    
     // Use MWL for Morocco
     const params = CalculationMethod.MuslimWorldLeague();
-
+    
     document.addEventListener('DOMContentLoaded', () => {
       const today = new Date().toISOString().split('T')[0];
       document.getElementById('date').value = today;
-
+      
       updatePrayerTimes();
     });
-
+    
     document.getElementById('date').addEventListener('change', updatePrayerTimes);
     document.getElementById('location').addEventListener('change', updatePrayerTimes);
     document.getElementById('updateBtn').addEventListener('click', updatePrayerTimes);
-
+    
     function updatePrayerTimes() {
       const dateStr = document.getElementById('date').value;
       const locStr = document.getElementById('location').value;
       const [lat, lng] = locStr.split(',').map(Number);
-
+      
       const date = new Date(dateStr);
       const coords = new Coordinates(lat, lng);
       const pt = new PrayerTimes(coords, date, params);
-
+      
       const now = new Date();
       const isToday = date.toDateString() === now.toDateString();
-
+      
       const prayers = {
         fajr: pt.fajr,
         sunrise: pt.sunrise,
@@ -115,21 +141,21 @@
         maghrib: pt.maghrib,
         isha: pt.isha
       };
-
+      
       let nextPrayer = null;
       let minDiff = Infinity;
-
+      
       Object.keys(prayers).forEach(key => {
         const row = document.querySelector(`tr[data-prayer="${key}"]`);
         const timeCell = row.cells[1];
         const remainCell = row.cells[2];
-
+        
         const prayerTime = prayers[key];
         timeCell.textContent = formatTime(prayerTime);
-
+        
         row.classList.remove('next-prayer');
         remainCell.classList.remove('soon');
-
+        
         if (isToday) {
           const diffMs = prayerTime - now;
           if (diffMs > 0 && diffMs < minDiff) {
@@ -144,16 +170,16 @@
           remainCell.textContent = '—';
         }
       });
-
+      
       if (nextPrayer) {
         nextPrayer.classList.add('next-prayer');
       }
     }
-
+    
     function formatTime(dateObj) {
-      return dateObj ? dateObj.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit', hour12: false}) : '--:--';
+      return dateObj ? dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false }) : '--:--';
     }
-
+    
     function formatRemaining(ms) {
       if (ms <= 0) return 'مضى';
       const totalMin = Math.floor(ms / 60000);
@@ -162,6 +188,7 @@
       return hours > 0 ? `${hours} س ${mins} د` : `${mins} د`;
     }
   </script>
-
+  
 </body>
+
 </html>
