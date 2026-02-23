@@ -24,26 +24,114 @@
     <h1><span class="material-icons">mosque</span> Maghreb Adhan Times</h1>
   </header>
   
-  <main>
+  <main>"
     
-    <div class="controls">
+    <div class="controls" dir="rtl">
       <div class="input-group">
-        <span class="material-icons">event</span>
-        <input type="date" id="date" value="">
+        <span class="material-icons">التاريخ</span>
+        <input type="date" id="date" onload="this.value = new Date().toISOString().split('T')[0]">
       </div>
       
       <div class="input-group">
-        <span class="material-icons">location_on</span>
-        <select id="location">
-          <option value="33.5731,-7.5898">الدار البيضاء (Casablanca)</option>
-          <option value="33.9716,-6.8498">الرباط (Rabat)</option>
-          <option value="31.6295,-7.9811">مراكش (Marrakech)</option>
-          <option value="34.0209,-6.8416">فاس (Fes)</option>
-          <option value="35.7673,-5.7998">طنجة (Tangier)</option>
-          <option value="30.4278,-9.5981">أكادير (Agadir)</option>
-        </select>
+        <span class="material-icons">المدينة</span>
+        <input type="text" list="cities" id="location" placeholder="أكتب إسم المدينة">
+        
+        <datalist id="cities">
+        
+          <!-- أ -->
+          <option value="أكادير">
+          <option value="آسفي">
+          <option value="أزيلال">
+            
+            <!-- ا -->
+          <option value="الدار البيضاء">
+          <option value="الرباط">
+          <option value="القنيطرة">
+          <option value="الجديدة">
+          <option value="الناظور">
+          <option value="المحمدية">
+          <option value="الراشيدية">
+          <option value="العيون">
+          <option value="الداخلة">
+            
+            <!-- ب -->
+          <option value="بني ملال">
+          <option value="بركان">
+          <option value="بوكراع">
+            
+            <!-- ت -->
+          <option value="طنجة">
+          <option value="تطوان">
+          <option value="تازة">
+          <option value="تارودانت">
+          <option value="تمارة">
+            
+            <!-- ج -->
+          <option value="جرادة">
+            
+            <!-- ح -->
+          <option value="الحسيمة">
+            
+            <!-- خ -->
+          <option value="خريبكة">
+            
+            <!-- د -->
+          <option value="دريوش">
+            
+            <!-- ر -->
+          <option value="الراشيدية">
+            
+            <!-- ز -->
+          <option value="زاكورة">
+            
+            <!-- س -->
+          <option value="سطات">
+          <option value="سلا">
+          <option value="صفرو">
+          <option value="الصويرة">
+            
+            <!-- ش -->
+          <option value="شفشاون">
+            
+            <!-- ط -->
+          <option value="طاطا">
+            
+            <!-- ع -->
+          <option value="ورزازات">
+          <option value="وجدة">
+          <option value="العرائش">
+            
+            <!-- ف -->
+          <option value="فاس">
+          <option value="الفقيه بن صالح">
+            
+            <!-- ق -->
+          <option value="القصر الكبير">
+          <option value="القنيطرة">
+            
+            <!-- ك -->
+          <option value="كلميم">
+            
+            <!-- م -->
+          <option value="مراكش">
+          <option value="مكناس">
+          <option value="المنزلة">
+            
+            <!-- ن -->
+          <option value="الناظور">
+            
+            <!-- هـ -->
+          <option value="هوارة">
+            
+            <!-- و -->
+          <option value="ورزازات">
+            
+            <!-- ي -->
+          <option value="يوسفية">
+            
+        </datalist>
+        
       </div>
-      
       <button id="updateBtn"><span class="material-icons">refresh</span> تحديث</button>
     </div>
     
@@ -51,8 +139,8 @@
       <thead>
         <tr>
           <th>الصلاة</th>
-          <th>الوقت</th>
-          <th>المتبقي</th>
+          <th>وقت الأذان</th>
+          <th>الوقت المتبقي</th>
         </tr>
       </thead>
       <tbody>
