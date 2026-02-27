@@ -7,7 +7,7 @@
   "theme_color": "#2e7d32",
   "icons": [
     {
-      "src": "img/icon-512x512.png",
+      "src": "img/favicon-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
