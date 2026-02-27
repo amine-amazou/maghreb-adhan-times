@@ -1,0 +1,15 @@
+{
+  "name": "Maghreb Adhan Times",
+  "short_name": "Maghreb Adhan Times",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2e7d32",
+  "icons": [
+    {
+      "src": "img/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

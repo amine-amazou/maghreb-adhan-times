@@ -60,4 +60,7 @@ window.onload = function() {
   document.getElementById('updateBtn').addEventListener('click', updatePrayerTimes);
 };
 
-console.log("Library check:", adhan);
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
+
