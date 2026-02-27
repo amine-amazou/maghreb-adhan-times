@@ -54,6 +54,9 @@ function formatCountdown(ms) {
 }
 
 window.onload = function() {
+  const today = new Date();
+  const formattedDate = today.toISOString().split('T')[0];
+  document.getElementById('date').value = formattedDate;
   document.getElementById('updateBtn').addEventListener('click', updatePrayerTimes);
 };
 
